@@ -1,0 +1,97 @@
+# Copyright 2026 Saad Fikri
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm>=8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "antt-synth"
+version = "0.2.0"
+description = "Automatic proof synthesis for AnTT"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Saad Fikri" },
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.0",
+    "mypy>=1.0",
+    "ruff>=0.4",
+    "pre-commit>=3.0",
+]
+
+[project.scripts]
+antt-synth = "synth.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["synth*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=synth --cov-report=term-missing --cov-report=html --cov-fail-under=85"
+markers = [
+    "integration: marks tests that require the antt binary (deselect with '-m \"not integration\"')",
+    "slow: marks tests that take >10s",
+]
+
+[tool.coverage.run]
+source = ["synth"]
+omit = ["synth/__main__.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.",
+    "if TYPE_CHECKING:",
+    "pass",
+]
+show_missing = true
+precision = 1
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "RUF"]
+ignore = [
+    # Ambiguous unicode chars -- intentional for AnTT math symbols (ℕ, ≡, ∣, etc.)
+    "RUF001", "RUF002", "RUF003",
+    # Logger keeps file handle open for its lifetime (not suitable for `with`)
+    "SIM115",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Test files: allow long lines for assertion messages, test data strings, mock patches
+"tests/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+warn_unused_ignores = false  # type: ignore comments needed for 3.10 compat but unused on 3.14
+
+[[tool.mypy.overrides]]
+module = "tomli"
+ignore_missing_imports = true

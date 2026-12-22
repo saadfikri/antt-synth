@@ -1,0 +1,46 @@
+# antt-synth configuration
+# Place this file as antt-synth.toml in your project root.
+
+[synth]
+# Path to the antt binary (default: "antt" in PATH)
+# antt_binary = "antt"
+
+# Timeout per tactic attempt in seconds
+timeout_per_tactic = 30
+
+# Total timeout per file in seconds
+timeout_total = 600
+
+# Max parallel workers (reserved for future use)
+max_parallel = 1
+
+# Create .bak backup before patching files
+backup = true
+
+[tactics]
+# Tactics to try (comment out to use all available)
+# enabled = ["refl", "omega", "grind", "cc", "simp", "search"]
+
+# Max tactics to try per goal
+max_per_goal = 7
+
+[report]
+# Default report format: text, markdown, json
+format = "text"
+
+[logging]
+# Log level: DEBUG, INFO, WARNING, ERROR
+level = "INFO"
+
+# Log to file (in addition to stderr)
+# file = "antt-synth.log"
+
+# Colored output
+color = true
+
+[cache]
+# Enable tactic result caching
+enabled = true
+
+# Cache file location (default: .antt-synth-cache.json in project root)
+# file = ".antt-synth-cache.json"
