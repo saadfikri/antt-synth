@@ -1,0 +1,59 @@
+-- Test fixture: arithmetic goals (omega territory)
+-- All goals should be solvable by omega
+from Prim.Native.Nat use max, min, pred, suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌≤◌
+from std.Path use ◌≡◌
+from std.Logic use ◌≢◌
+
+-- addition
+pub add_zero : (n : ℕ) → n + 0 ≡ n
+add_zero n = ?add_zero
+
+pub add_comm : (a b : ℕ) → a + b ≡ b + a
+add_comm a b = ?add_comm
+
+pub add_assoc : (a b c : ℕ) → (a + b) + c ≡ a + (b + c)
+add_assoc a b c = ?add_assoc
+
+-- multiplication
+pub mul_comm : (a b : ℕ) → a * b ≡ b * a
+mul_comm a b = ?mul_comm
+
+pub mul_distrib : (a b c : ℕ) → a * (b + c) ≡ a * b + a * c
+mul_distrib a b c = ?mul_distrib
+
+pub mul_square : (a b : ℕ) → (a + b) * (a + b) ≡ a * a + 2 * (a * b) + b * b
+mul_square a b = ?mul_square
+
+-- inequalities
+pub bound : (n : ℕ) → n < n + 1
+bound n = ?bound
+
+pub trans_le : (a b c : ℕ) → a ≤ b → b ≤ c → a ≤ c
+trans_le a b c p q = ?trans_le
+
+pub add_mono : (a b c : ℕ) → a ≤ b → a + c ≤ b + c
+add_mono a b c h = ?add_mono
+
+pub not_lt_self : (a : ℕ) → ¬ (a < a)
+not_lt_self a = ?not_lt_self
+
+-- subtraction and division
+pub sub_less : (n i : ℕ) → i < n → n - (i + 1) < n - i
+sub_less n i h = ?sub_less
+
+pub pred_succ : (n : ℕ) → n ≢ 0 → pred n + 1 ≡ n
+pred_succ n h = ?pred_succ
+
+pub div_mod : (i p : ℕ) → 0 < p → i / p * p + i % p ≡ i
+div_mod i p h = ?div_mod
+
+-- min/max
+pub min_max : (a b : ℕ) → min a b ≤ max a b
+min_max a b = ?min_max
+
+-- complex
+pub equation : (a b : ℕ) → a + 2 * b + 1 ≡ suc (b + a + b)
+equation a b = ?equation
+
+pub power_sum : (k : ℕ) → 2 ^ (k + 1) ≡ 2 * 2 ^ k
+power_sum k = ?power_sum

@@ -1,0 +1,25 @@
+-- Test fixture: mixed goals requiring different tactics
+-- Some refl, some omega, some grind, some unsolvable
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌<◌, ◌^◌, ◌≤◌
+from std.Path use refl, ◌≡◌
+from std.List use List, [], ◌∷◌
+from native.List use length
+
+-- refl territory
+pub self_eq : (n : ℕ) → n ≡ n
+self_eq n = ?self_eq
+
+-- omega territory
+pub add_comm : (a b : ℕ) → a + b ≡ b + a
+add_comm a b = ?add_comm
+
+pub simple_bound : (n : ℕ) → n ≤ n + 1
+simple_bound n = ?simple_bound
+
+-- omega on list length (needs omega)
+pub len_cons : (x : ℕ) (xs : List ℕ) → length (x ∷ xs) ≡ 1 + length xs
+len_cons x xs = ?len_cons
+
+-- grind territory
+pub power_pos : (k : ℕ) → 10 ^ k < 10 ^ (k + 1)
+power_pos k = ?power_pos

@@ -1,0 +1,32 @@
+-- Test fixture: rewrite and congruence goals (Phase 2)
+-- Goals that benefit from rw, cc, ap, and parametric tactics
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌*◌
+from std.Path use ap, refl, sym, ◌≡◌, ◌∙◌
+
+-- congruence: suc applied to equal args (cc / ap territory)
+pub cong_suc : (n m : ℕ) → n ≡ m → suc n ≡ suc m
+cong_suc n m p = ?cong_suc
+
+-- congruence: addition preserves equality on left
+pub cong_add_left : (a b c : ℕ) → a ≡ b → a + c ≡ b + c
+cong_add_left a b c p = ?cong_add_left
+
+-- congruence: addition preserves equality on right
+pub cong_add_right : (a b c : ℕ) → a ≡ b → c + a ≡ c + b
+cong_add_right a b c p = ?cong_add_right
+
+-- congruence: multiplication preserves equality
+pub cong_mul_left : (a b c : ℕ) → a ≡ b → a * c ≡ b * c
+cong_mul_left a b c p = ?cong_mul_left
+
+-- symmetry of equality (sym territory)
+pub eq_sym : (a b : ℕ) → a ≡ b → b ≡ a
+eq_sym a b p = ?eq_sym
+
+-- transitivity via composition (omega can handle the arithmetic part)
+pub add_shift : (n : ℕ) → n + 1 ≡ suc n
+add_shift n = ?add_shift
+
+-- double application of congruence
+pub cong_double : (n m : ℕ) → n ≡ m → n + n ≡ m + m
+cong_double n m p = ?cong_double

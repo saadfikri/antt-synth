@@ -1,0 +1,8 @@
+-- Root module for synth test fixtures
+pub mod arithmetic
+pub mod definitional
+pub mod mixed
+pub mod no_holes
+pub mod rewrite
+pub mod boolean
+pub mod advanced

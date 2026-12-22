@@ -1,0 +1,9 @@
+{
+  "name": "synth-tests",
+  "src": ".",
+  "native-extensions": ["nat", "list", "char", "string"],
+  "mounts": {
+    "std": "../../../../lib",
+    "native": "../../../../lib/native"
+  }
+}

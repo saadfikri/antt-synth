@@ -1,0 +1,18 @@
+-- Test fixture: definitional equality goals (refl territory)
+-- All goals should be solvable by refl
+from Prim.Native.Nat use zero, suc, ℕ, ◌+◌
+from std.Path use refl, ◌≡◌
+from std.List use List, [], ◌∷◌
+from native.List use length
+
+-- identity
+pub id_nat : (n : ℕ) → n ≡ n
+id_nat n = ?id_nat
+
+-- zero
+pub zero_is_zero : zero ≡ 0
+zero_is_zero = ?zero_is_zero
+
+-- length of empty list
+pub len_nil : let nil : List ℕ = [] in length nil ≡ 0
+len_nil = ?len_nil

@@ -1,0 +1,34 @@
+-- Test fixture: advanced goals (Phase 2)
+-- Ordering, absurdity, and hypothesis-rich goals
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌*◌, ◌<◌, ◌≤◌
+from std.Path use refl, sym, ◌≡◌
+from std.Logic use ◌≢◌
+
+-- ordering with hypotheses (omega territory)
+pub le_trans : (a b c : ℕ) → a ≤ b → b ≤ c → a ≤ c
+le_trans a b c p q = ?le_trans
+
+pub le_add_right : (a b : ℕ) → a ≤ a + b
+le_add_right a b = ?le_add_right
+
+pub lt_suc : (n : ℕ) → n < suc n
+lt_suc n = ?lt_suc
+
+-- inequality chains
+pub chain_le : (a b c d : ℕ) → a ≤ b → b ≤ c → c ≤ d → a ≤ d
+chain_le a b c d p q r = ?chain_le
+
+-- negation / absurdity (omega territory)
+pub suc_ne_zero : (n : ℕ) → suc n ≢ 0
+suc_ne_zero n = ?suc_ne_zero
+
+pub lt_irrefl : (n : ℕ) → ¬ (n < n)
+lt_irrefl n = ?lt_irrefl
+
+-- hypothesis-rich arithmetic
+pub squeeze : (a b : ℕ) → a ≤ b → b ≤ a → a ≡ b
+squeeze a b p q = ?squeeze
+
+-- mixed: equality + ordering hypothesis
+pub le_antisym_suc : (n m : ℕ) → n ≤ m → m ≤ n → n + 1 ≡ m + 1
+le_antisym_suc n m p q = ?le_antisym_suc

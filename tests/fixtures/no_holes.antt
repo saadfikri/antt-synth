@@ -1,0 +1,9 @@
+-- Test fixture: file with no holes (should report "nothing to do")
+from Prim.Native.Nat use ℕ, ◌+◌
+from std.Path use ◌≡◌
+
+pub add_zero : (n : ℕ) → n + 0 ≡ n
+add_zero n = omega
+
+pub add_comm : (a b : ℕ) → a + b ≡ b + a
+add_comm a b = omega

@@ -1,0 +1,35 @@
+-- Test fixture: boolean logic goals (Phase 2)
+-- Goals that benefit from grind, simp, and lemma hints
+from std.Bool use Bool, true, false, not, ◌&&◌, ◌||◌
+from std.Path use refl, ◌≡◌
+
+-- basic boolean identities (refl / grind territory)
+pub and_true_right : (b : Bool) → (b && true) ≡ b
+and_true_right b = ?and_true_right
+
+pub and_false_right : (b : Bool) → (b && false) ≡ false
+and_false_right b = ?and_false_right
+
+pub or_true_right : (b : Bool) → (b || true) ≡ true
+or_true_right b = ?or_true_right
+
+pub or_false_right : (b : Bool) → (b || false) ≡ b
+or_false_right b = ?or_false_right
+
+-- double negation (grind territory)
+pub not_not_eq : (b : Bool) → not (not b) ≡ b
+not_not_eq b = ?not_not_eq
+
+-- commutativity (grind territory)
+pub and_comm_test : (a b : Bool) → (a && b) ≡ (b && a)
+and_comm_test a b = ?and_comm_test
+
+pub or_comm_test : (a b : Bool) → (a || b) ≡ (b || a)
+or_comm_test a b = ?or_comm_test
+
+-- self-idempotence
+pub and_self : (b : Bool) → (b && b) ≡ b
+and_self b = ?and_self
+
+pub or_self : (b : Bool) → (b || b) ≡ b
+or_self b = ?or_self
